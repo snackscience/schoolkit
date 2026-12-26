@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchoolKit 앱 모음</title>
+<meta name="description" content="교사 업무부터 과학 탐구, 연수까지. 학교에서 바로 쓰는 웹앱 36개를 한곳에 모았습니다.">
+<meta property="og:title" content="SchoolKit 앱 모음">
+<meta property="og:description" content="교사 업무부터 과학 탐구, 연수까지. 학교에서 바로 쓰는 웹앱 36개를 한곳에 모았습니다.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://snackscience.github.io/schoolkit/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b2a5e'/%3E%3Cpath d='M8 8h7v7H8zM17 8h7v7h-7zM8 17h7v7H8zM17 17h7v7h-7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1326);--card:light-dark(#ffffff,#141d36);--soft:light-dark(#eef1f8,#1b2643);--ink:light-dark(#101a35,#eef2ff);--sub:light-dark(#4a5572,#aeb9d6);--line:light-dark(#d5dbea,#2b3760);--navy:light-dark(#1b2a5e,#a9bcff);--on:light-dark(#ffffff,#0c1326);--out:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #6f8bff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(120deg,#111b42,#1f3277 60%,#3450b4);color:#fff;overflow:hidden}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:350px;padding-block:40px 76px}
+.pill{display:inline-block;background:#fff;color:#1b2a5e;font-weight:800;border-radius:99px;padding:5px 16px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.12;margin:18px 0 12px;font-weight:800;letter-spacing:-.02em}
+header p{margin:0;font-size:18px;color:#dbe3ff}
+.pic{position:relative;height:250px}
+.pic img{position:absolute;width:56%;border-radius:12px;border:4px solid #fff;box-shadow:0 14px 30px #0a103066}
+.pic img:nth-child(1){left:0;top:52px}.pic img:nth-child(2){right:0;top:0}.pic img:nth-child(3){left:26%;top:104px}
+@media(max-width:640px){header .w{grid-template-columns:1fr;gap:22px;padding-block:28px 64px}.pic{height:190px}.pic img{width:50%}.pic img:nth-child(3){top:76px}.pic img:nth-child(1){top:30px}}
+</style>
+<header><div class="w">
+<div><span class="pill">SchoolKit</span><h1>학교에서 바로 쓰는<br>웹앱 모음</h1><p>업무부터 과학 탐구, 연수까지.<br>필요한 도구를 골라 바로 열어 보세요.</p></div>
+<div class="pic" aria-hidden="true"><img src="img/pummok.jpg" alt=""><img src="img/seaice.jpg" alt=""><img src="img/amgissok.jpg" alt=""></div>
+</div></header>
+
+<style>
+.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:-44px;position:relative;box-shadow:0 10px 28px #101a3518;display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.chip small{font-size:14px;font-weight:500;opacity:.8}
+#q{flex:1 1 240px;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 16px;background:var(--soft);font-size:16px}
+</style>
+<main class="w">
+<div class="tool">
+<div class="row"><input id="q" type="search" placeholder="앱 이름이나 쓰임새로 검색" aria-label="앱 검색"><span class="row" id="who" role="group" aria-label="누가 쓰나요"></span></div>
+<div class="row" id="cats" role="group" aria-label="분류"></div>
+</div>
+<style>
+section{padding-top:38px}
+h2{font-size:26px;margin:0;font-weight:800;letter-spacing:-.01em}h2+p{margin:2px 0 16px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 12px 26px #101a3524;transform:translateY(-2px)}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:var(--soft)}
+.b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+h3{margin:0;font-size:18px;line-height:1.3}
+h3 a{color:inherit;text-decoration:none}h3 a::after{content:"";position:absolute;inset:0}
+.b p{margin:0;font-size:15px;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:7px;background:var(--soft);color:var(--navy)}
+#none{padding:60px 0;text-align:center;color:var(--sub)}
+footer{margin-top:48px;background:#111b42;color:#dbe3ff;padding:28px 0;font-size:15px}footer p{margin:2px 0}footer a{color:#fff}
+</style>
+<div id="list"></div>
+<p id="none" hidden>찾는 앱이 없습니다. 검색어를 줄이거나 분류를 전체로 바꿔 보세요.</p>
+</main>
+<footer><div class="w"><p><b>SchoolKit · 학교에서 바로 쓰는 수업 도구</b></p><p>문의 <a href="mailto:snackscience@naver.com">snackscience@naver.com</a></p><p>ⓒ snackscience. All rights reserved. v1.0</p></div></footer>
+
+<script>
+{
+
+/* ── 앱 추가: APPS에 한 줄을 더 넣고, 화면 사진을 img 폴더에 아이디.jpg 이름으로 올리면 됩니다.
+   [아이디, 분류, 이름, 설명, 대상(T 교사 · S 학생 · TS 둘 다), 들어가는 방법, 주소] ── */
+const G='https://snackscience.github.io/',F='https://fieldjjin.github.io/';
+const CATS={work:['교사 업무','행정과 학급 운영을 가볍게 하는 도구'],sci:['과학 탐구','실험, 시뮬레이션, 답사 자료'],act:['수업 활동','교실에서 함께 하는 활동과 게임'],study:['자기주도 학습','스스로 외우고 기록하며 나를 채우는 도구'],pd:['연수·수업 설계','수업을 설계하고 돌아보는 도구']};
+const APPS=[
+['pummok','work','품목내역 메이커','견적서를 올리면 K-에듀파인에 올릴 품목내역 엑셀로 바꿔 줍니다.','T','','https://pummok.vercel.app/'],
+['sign','work','서명쏙','회의를 만들고 링크나 QR로 서명을 받아 명부로 정리합니다.','T','회원가입',G+'sign/'],
+['damda','work','수업을 담다','수업공개부터 참관록, 사진까지 한 해의 수업을 모읍니다.','T','학년도 코드','https://class-damda.vercel.app/'],
+['dashboard','work','교실 대시보드','시각, 날씨, 시간표, 급식을 한 화면에 띄웁니다.','TS','',F+'dashboard/'],
+['stats','work','과학 긍정경험 설문 통계','사전·사후 설문 결과를 통계 화면으로 봅니다.','T','접근 코드','https://sciencedate1.vercel.app/'],
+['ssak','sci','싹·틔·움 탐구','씨앗을 키우며 날마다 재고 찍고 데이터로 비교합니다.','TS','학급 코드','https://ssakteum.vercel.app/'],
+['rolling','sci','롤링볼 시뮬레이터','레일과 장치를 놓고 판을 기울여 구슬을 굴립니다.','S','',G+'rolling-ball/'],
+['seaice','sci','북극 해빙 시뮬레이션','1979년부터 2025년까지 9월 해빙 면적을 비교합니다.','S','',F+'arcticseaice/'],
+['mblab','sci','Microbit Science Lab','로켓 운동과 단진자를 마이크로비트로 측정해 분석합니다.','S','',G+'microbitscience/'],
+['rocket','sci','로켓 비행 분석기','마이크로비트로 가속도, 속도, 고도를 실시간 분석합니다.','S','',G+'microbitrocket/'],
+['accel1','sci','micro:bit 가속도 측정기','세 축 가속도를 실시간으로 보고 CSV로 저장합니다.','S','',G+'test2/'],
+['accel2','sci','micro:bit 실시간 가속도 측정','현재값과 최댓값을 그래프로 보고 CSV로 저장합니다.','S','',G+'microbit-acceleration/'],
+['mongolia','sci','몽골 홉스골 지질탐사 가이드','답사지마다 지질 이야기를 읽는 12일 여행 안내입니다.','T','',G+'mongolia/'],
+['etiquette','act','디지털 에티켓 메이커','디지털 가치를 살펴보고 나만의 슬로건을 만듭니다.','S','',G+'digitalslogan/'],
+['cleansns','act','클린 SNS 프로젝트','나의 SNS 습관을 돌아보고 슬로건을 만듭니다.','S','',G+'snsslogan/'],
+['smombie','act','놉! 스몸비 프로젝트','스마트폰 보행을 알아보고 안전 포스터를 완성합니다.','S','',G+'no-smombie/'],
+['dice','act','주사위 질문판','주사위로 질문 칸을 골라 함께 답하는 수업 게임입니다.','TS','',F+'dicequiz/'],
+['intro','act','모둠 자기소개 체크인','서로 소개하고 모둠 역할을 나눠 카드로 만듭니다.','TS','',G+'introduce/'],
+['today4','act','오늘네컷','태블릿으로 네 컷을 찍어 바로 인쇄합니다.','TS','',G+'todya4cut/'],
+['photokit','act','네컷 포토키트','찍고 고르고 인쇄까지 하는 네 컷 사진 도구입니다.','TS','',G+'4photos/'],
+['stamptour','act','디지털 스탬프 투어','축제 부스를 돌며 스탬프를 모읍니다.','S','',F+'digitalstamp/'],
+['stampboard','act','디지털 칭찬 도장판','칭찬 도장 여섯 칸을 색색으로 채웁니다.','TS','',F+'stamp1/'],
+['amgissok','study','암기쏙','형광펜으로 칠한 곳을 가려 주는 암기장입니다.','S','',G+'amgissok/'],
+['phonefree','study','폰쉼표','폰을 쉰 시간을 기록하고 학급 순위와 포트폴리오로 봅니다.','TS','로그인',G+'phonefree/'],
+['backward','pd','백워드 수업 설계 도우미','목표, 증거, 경험 순서로 수업 설계안을 완성합니다.','T','',F+'backward/'],
+['checklist','pd','AI 디지털 수업설계 체크리스트','내 수업 설계를 항목별로 점검합니다.','T','',F+'checklist/'],
+['lessonai','pd','EduAid 수업지도안 분석기','지도안을 넣으면 흐름을 정리하고 AI로 분석합니다.','T','',F+'class2/'],
+['keyword','pd','교육과정 키워드 관계도','2022 개정 과학과 교육과정의 키워드를 연결해 봅니다.','T','',G+'sciencekeyword/'],
+['aiethics','pd','수업 속 인공지능 윤리','10대 핵심요건을 골라 나의 다짐서를 만듭니다.','T','',G+'aiethics/'],
+['ethicscheck','pd','AI 윤리 자가진단','자가진단부터 수업 설계, 리포트까지 이어집니다.','T','',F+'AIETHICS2/'],
+['sel','pd','SEL 실천 워크숍','수업에서 바로 할 사회정서학습 루틴을 선언합니다.','T','',G+'aisel/'],
+['value','pd','AI 시대 교육적 가치 탐색','지키고 싶은 교육 가치를 골라 성찰 카드로 남깁니다.','T','',G+'aivalue/'],
+['agency','pd','교사 주도성 수업 설계','9단계 활동을 마치면 성장 분석 리포트가 나옵니다.','T','',F+'teacher-agency/'],
+['firstclass','pd','나의 첫 교직과 수업','카드를 넘기며 나의 첫 수업 이야기를 돌아봅니다.','T','',F+'classaction/'],
+['learncard','pd','오늘의 배움 한 장','연수에서 배운 것을 정리해 이미지 한 장으로 저장합니다.','T','',G+'digitalclass/'],
+['review','pd','DIGITAL SCIENCE 연수 후기','연수 체험 후기를 남기고 결과를 봅니다.','T','',G+'261128/']
+];
+const $=i=>document.getElementById(i);
+const s={cat:'all',who:'all',q:''};
+const norm=t=>t.toLowerCase().replace(/\s/g,'');
+const whoTxt={T:'교사용',S:'학생용',TS:'교사·학생'};
+const chip=(v,l,on,n)=>`<button class="chip" data-v="${v}" aria-pressed="${on}">${l}${n===undefined?'':` <small>${n}</small>`}</button>`;
+function draw(){
+  const base=APPS.filter(a=>(s.who==='all'||a[4].includes(s.who))&&norm(a[2]+a[3]+CATS[a[1]][0]).includes(norm(s.q)));
+  $('who').innerHTML=[['all','모두'],['T','교사용'],['S','학생용']].map(([v,l])=>chip(v,l,s.who===v)).join('');
+  $('cats').innerHTML=chip('all','전체',s.cat==='all',base.length)+Object.entries(CATS).map(([k,c])=>chip(k,c[0],s.cat===k,base.filter(a=>a[1]===k).length)).join('');
+  const show=base.filter(a=>s.cat==='all'||a[1]===s.cat);
+  $('list').innerHTML=Object.entries(CATS).map(([k,c])=>{const L=show.filter(a=>a[1]===k);return L.length?`<section><h2>${c[0]}</h2><p>${c[1]}</p><div class="grid">${L.map(a=>`<article class="card"><img src="img/${a[0]}.jpg" alt="" loading="lazy"><div class="b"><h3><a href="${a[6]}" target="_blank" rel="noopener">${a[2]}</a></h3><p>${a[3]}</p><div class="tags"><span>${whoTxt[a[4]]}</span>${a[5]?`<span>${a[5]} 필요</span>`:''}</div></div></article>`).join('')}</div></section>`:''}).join('');
+  $('none').hidden=show.length>0;
+}
+const pick=(id,key)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){s[key]=b.dataset.v;draw();$(id).querySelector(`[data-v="${s[key]}"]`).focus()}};
+pick('who','who');pick('cats','cat');
+$('q').oninput=e=>{s.q=e.target.value;draw()};
+draw();
+}
+</script>
+</body>
+</html>
