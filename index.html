@@ -25,28 +25,28 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </head>
 <body>
 <style>
-header{background:linear-gradient(120deg,#111b42,#1f3277 60%,#3450b4);color:#fff;overflow:hidden}
-header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:350px;padding-block:40px 76px}
-.pill{display:inline-block;background:#fff;color:#1b2a5e;font-weight:800;border-radius:99px;padding:5px 16px}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.12;margin:18px 0 12px;font-weight:800;letter-spacing:-.02em}
-header p{margin:0;font-size:18px;color:#dbe3ff}
-.pic{position:relative;height:250px}
-.pic img{position:absolute;width:56%;border-radius:12px;border:4px solid #fff;box-shadow:0 14px 30px #0a103066}
-.pic img:nth-child(1){left:0;top:52px}.pic img:nth-child(2){right:0;top:0}.pic img:nth-child(3){left:26%;top:104px}
-@media(max-width:640px){header .w{grid-template-columns:1fr;gap:22px;padding-block:28px 64px}.pic{height:190px}.pic img{width:50%}.pic img:nth-child(3){top:76px}.pic img:nth-child(1){top:30px}}
+header{background:linear-gradient(120deg,#111b42,#1f3277 60%,#3450b4);color:#fff}
+header .w{padding-block:20px 52px}
+.home{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:inherit;text-decoration:none;border-radius:10px;transition:opacity .15s}.home:hover{opacity:.85}
+.pill{background:#fff;color:#1b2a5e;font-weight:800;border-radius:99px;padding:5px 16px}
+h1{font-size:26px;line-height:1.25;margin:0;font-weight:800;letter-spacing:-.02em}
+header p{margin:6px 0 0;font-size:15px;color:#dbe3ff}
+@media(max-width:640px){header .w{padding-block:16px 48px}}
 </style>
 <header><div class="w">
-<div><span class="pill">SchoolKit</span><h1>학교에서 바로 쓰는<br>웹앱 모음</h1><p>업무부터 과학 탐구, 연수까지.<br>필요한 도구를 골라 바로 열어 보세요.</p></div>
-<div class="pic" aria-hidden="true"><img src="img/pummok.jpg" alt=""><img src="img/seaice.jpg" alt=""><img src="img/amgissok.jpg" alt=""></div>
+<a class="home" href="/" aria-label="SchoolKit 처음 화면으로"><span class="pill">SchoolKit</span><h1>학교에서 바로 쓰는 웹앱 모음</h1></a>
+<p>업무부터 과학 탐구, 연수까지. 필요한 도구를 골라 바로 열어 보세요.</p>
 </div></header>
 
 <style>
-.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:-44px;position:relative;box-shadow:0 10px 28px #101a3518;display:grid;gap:14px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:-34px;position:sticky;top:8px;z-index:5;box-shadow:0 10px 28px #101a3518;display:grid;gap:8px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.chip{min-height:40px;padding:6px 13px;font-size:15px;white-space:nowrap;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on)}
 .chip small{font-size:14px;font-weight:500;opacity:.8}
-#q{flex:1 1 240px;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 16px;background:var(--soft);font-size:16px}
+#q{flex:1 1 240px;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:8px 16px;background:var(--soft);font-size:16px}
+/* 휴대폰: 내려가면 분류 줄만 위에 남김 */
+@media(max-width:640px){.tool{top:-106px}#cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}}
 </style>
 <main class="w">
 <div class="tool">
@@ -54,25 +54,25 @@ header p{margin:0;font-size:18px;color:#dbe3ff}
 <div class="row" id="cats" role="group" aria-label="분류"></div>
 </div>
 <style>
-section{padding-top:38px}
-h2{font-size:26px;margin:0;font-weight:800;letter-spacing:-.01em}h2+p{margin:2px 0 16px;color:var(--sub)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;transition:box-shadow .15s,transform .15s}
+section{padding-top:22px}
+h2{font-size:19px;display:inline;margin:0;font-weight:800;letter-spacing:-.01em}h2+p{display:inline;margin:0 0 0 10px;font-size:14px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:10px}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}h2+p{display:none}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;transition:box-shadow .15s,transform .15s}
 .card:hover{box-shadow:0 12px 26px #101a3524;transform:translateY(-2px)}
-.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:var(--soft)}
-.b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-h3{margin:0;font-size:18px;line-height:1.3}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:var(--soft)}
+.b{padding:8px 11px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+h3{margin:0;font-size:15px;line-height:1.3}
 h3 a{color:inherit;text-decoration:none}h3 a::after{content:"";position:absolute;inset:0}
-.b p{margin:0;font-size:15px;color:var(--sub)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tags span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:7px;background:var(--soft);color:var(--navy)}
+.b p{margin:0;font-size:13px;line-height:1.4;color:var(--sub)}
+.need{align-self:flex-start;margin-top:auto;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--navy)}
 #none{padding:60px 0;text-align:center;color:var(--sub)}
 footer{margin-top:48px;background:#111b42;color:#dbe3ff;padding:28px 0;font-size:15px}footer p{margin:2px 0}footer a{color:#fff}
 </style>
 <div id="list"></div>
 <p id="none" hidden>찾는 앱이 없습니다. 검색어를 줄이거나 분류를 전체로 바꿔 보세요.</p>
 </main>
-<footer><div class="w"><p><b>SchoolKit · 학교에서 바로 쓰는 수업 도구</b></p><p>문의 <a href="mailto:snackscience@naver.com">snackscience@naver.com</a></p><p>ⓒ snackscience. All rights reserved. v1.0</p></div></footer>
+<footer><div class="w"><p><b>SchoolKit · 학교에서 바로 쓰는 수업 도구</b></p><p>문의 <a href="mailto:snackscience@naver.com">snackscience@naver.com</a></p><p>ⓒ snackscience. All rights reserved. v1.1</p></div></footer>
 
 <script>
 {
@@ -119,17 +119,17 @@ const APPS=[
 const $=i=>document.getElementById(i);
 const s={cat:'all',who:'all',q:''};
 const norm=t=>t.toLowerCase().replace(/\s/g,'');
-const whoTxt={T:'교사용',S:'학생용',TS:'교사·학생'};
 const chip=(v,l,on,n)=>`<button class="chip" data-v="${v}" aria-pressed="${on}">${l}${n===undefined?'':` <small>${n}</small>`}</button>`;
 function draw(){
   const base=APPS.filter(a=>(s.who==='all'||a[4].includes(s.who))&&norm(a[2]+a[3]+CATS[a[1]][0]).includes(norm(s.q)));
   $('who').innerHTML=[['all','모두'],['T','교사용'],['S','학생용']].map(([v,l])=>chip(v,l,s.who===v)).join('');
   $('cats').innerHTML=chip('all','전체',s.cat==='all',base.length)+Object.entries(CATS).map(([k,c])=>chip(k,c[0],s.cat===k,base.filter(a=>a[1]===k).length)).join('');
   const show=base.filter(a=>s.cat==='all'||a[1]===s.cat);
-  $('list').innerHTML=Object.entries(CATS).map(([k,c])=>{const L=show.filter(a=>a[1]===k);return L.length?`<section><h2>${c[0]}</h2><p>${c[1]}</p><div class="grid">${L.map(a=>`<article class="card"><img src="img/${a[0]}.jpg" alt="" loading="lazy"><div class="b"><h3><a href="${a[6]}" target="_blank" rel="noopener">${a[2]}</a></h3><p>${a[3]}</p><div class="tags"><span>${whoTxt[a[4]]}</span>${a[5]?`<span>${a[5]} 필요</span>`:''}</div></div></article>`).join('')}</div></section>`:''}).join('');
+  $('list').innerHTML=Object.entries(CATS).map(([k,c])=>{const L=show.filter(a=>a[1]===k);return L.length?`<section><h2>${c[0]}</h2><p>${c[1]}</p><div class="grid">${L.map(a=>`<article class="card"><img src="img/${a[0]}.jpg" alt="" loading="lazy"><div class="b"><h3><a href="${a[6]}" target="_blank" rel="noopener">${a[2]}</a></h3><p>${a[3]}</p>${a[5]?`<span class="need">${a[5]} 필요</span>`:''}</div></article>`).join('')}</div></section>`:''}).join('');
   $('none').hidden=show.length>0;
 }
-const pick=(id,key)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){s[key]=b.dataset.v;draw();$(id).querySelector(`[data-v="${s[key]}"]`).focus()}};
+const toTop=()=>{const y=$('list').getBoundingClientRect().top+scrollY-$('cats').offsetHeight-90;if(scrollY>y)scrollTo(0,y)};
+const pick=(id,key)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){s[key]=b.dataset.v;draw();$(id).querySelector(`[data-v="${s[key]}"]`).focus({preventScroll:matchMedia("(min-width:641px)").matches});toTop()}};
 pick('who','who');pick('cats','cat');
 $('q').oninput=e=>{s.q=e.target.value;draw()};
 draw();
